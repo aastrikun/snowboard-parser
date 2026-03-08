@@ -1,0 +1,4 @@
+Flask==2.3.3
+mysql-cFlask==2.3.3
+mysql-connector-python==8.1.0
+gunicorn==21.2.0           # для production-сервераonnector-python==8.1.0

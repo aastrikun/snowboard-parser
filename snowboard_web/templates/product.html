@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ product.name }}</h1>
+        <p><strong>Бренд:</strong> {{ product.brand }}</p>
+        <p><strong>Модель:</strong> {{ product.model }}</p>
+        <p><strong>Категория:</strong> {{ product.category }}</p>
+    </div>
+</div>
+
+<h3 class="mt-4">Предложения в магазинах</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Магазин</th>
+            <th>Цена</th>
+            <th>Старая цена</th>
+            <th>Наличие</th>
+            <th>Размеры</th>
+            <th>Ссылка</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for offer in offers %}
+        <tr>
+            <td>{{ offer.source }}</td>
+            <td>{{ offer.price_new }} ₽</td>
+            <td>{% if offer.price_old %}{{ offer.price_old }} ₽{% endif %}</td>
+            <td>{{ offer.availability }}</td>
+            <td>{{ offer.sizes or '—' }}</td>
+            <td><a href="{{ offer.url }}" target="_blank">Перейти</a></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Нет предложений.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">← Назад</a>
+{% endblock %}
